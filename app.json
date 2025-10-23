@@ -41,8 +41,10 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
+      "typedRoutes": true
+    },
+    "extra": {
+      "apiBaseUrl": "https://68f8e25adeff18f212b7e809.mockapi.io/api/v1"
     }
   }
 }

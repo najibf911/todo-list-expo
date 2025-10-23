@@ -48,3 +48,62 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## To‑Do List App ✨
+
+This project now includes a simple To‑Do List app with:
+
+- Components: reusable `TodoItem` and `TodoForm`
+- Navigation: a new `Todos` tab + detail/edit screens
+- State management: [Zustand]
+- External API: configurable base URL (MockAPI.io example)
+
+### Struktur file utama
+
+- `app/(tabs)/todos.tsx` — layar daftar to‑do
+- `app/todos/new.tsx` — form tambah to‑do
+- `app/todos/[id].tsx` — form edit / detail to‑do
+- `stores/todoStore.ts` — state & actions (fetch/add/update/delete)
+- `services/todoApi.ts` — panggilan HTTP ke API eksternal
+- `lib/api.ts` — instance Axios dengan base URL dari konfigurasi
+
+### Setup API eksternal (MockAPI.io)
+
+1) Buat API gratis di https://mockapi.io
+
+- Create New Project → beri nama bebas
+- Add Resource → nama resource `todos`
+- Tambahkan kolom berikut (type):
+   - `title` (string)
+   - `completed` (boolean)
+   - `notes` (string, optional)
+   - `createdAt` (string, optional)
+- Catat Base URL proyek, contoh: `https://your-subdomain.mockapi.io/api/v1`
+
+2) Masukkan Base URL ke konfigurasi Expo
+
+- Buka `app.json`, ubah bagian `extra.apiBaseUrl`:
+
+   ```json
+   {
+      "expo": {
+         "extra": {
+            "apiBaseUrl": "https://your-subdomain.mockapi.io/api/v1"
+         }
+      }
+   }
+   ```
+
+   Alternatif: gunakan environment variable `EXPO_PUBLIC_API_BASE_URL` saat menjalankan aplikasi.
+
+3) Jalankan aplikasi
+
+```powershell
+npm install
+npx expo start
+```
+
+Di tab `Todos`, Anda bisa:
+
+- Menarik untuk refresh data dari API
+- Menambah to‑do (POST), mengubah (PUT), menandai selesai, dan hapus (DELETE)
